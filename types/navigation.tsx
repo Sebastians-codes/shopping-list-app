@@ -1,0 +1,18 @@
+import {
+  NativeStackNavigationProp,
+  NativeStackScreenProps,
+} from "@react-navigation/native-stack";
+
+type RootStackParamList = {
+  Home: undefined;
+};
+
+type StackNavigationProp<T extends keyof RootStackParamList = keyof RootStackParamList> = NativeStackNavigationProp<RootStackParamList, T>;
+
+type ScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<RootStackParamList, T>;
+
+export {
+  RootStackParamList,
+  StackNavigationProp,
+  ScreenProps,
+};
