@@ -6,6 +6,7 @@ import {
 type RootStackParamList = {
   Home: undefined;
   ShoppingList: { listId: string };
+  AddListItem: { listId: string };
   Details: { listId: string };
   CreateList: undefined;
 };

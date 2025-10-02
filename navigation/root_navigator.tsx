@@ -4,6 +4,7 @@ import { RootStackParamList } from "../types/navigation";
 import { HomeScreen } from "../screens/home_screen";
 import { CreateListScreen } from "../screens/create_list_screen";
 import { ShoppingListTabs } from "./shopping_list_tabs";
+import { AddListItemScreen } from "../screens/add_list_item_screen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -20,6 +21,11 @@ function RootNavigator() {
           name="ShoppingList"
           component={ShoppingListTabs}
           options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddListItem"
+          component={AddListItemScreen}
+          options={{ presentation: "modal", title: "Add Item" }}
         />
         <Stack.Screen
           name="CreateList"
