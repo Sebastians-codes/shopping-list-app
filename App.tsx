@@ -6,7 +6,7 @@ function App() {
     <ShoppingListProvider>
       <RootNavigator />
     </ShoppingListProvider>
-  )
-};
+  );
+}
 
 export { App };

@@ -3,7 +3,10 @@ import { useMemo } from "react";
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useShoppingList } from "../state/shopping_list_context";
-import { ScreenProps, StackNavigationProp } from "../types/navigation";
+import {
+  type ScreenProps,
+  type StackNavigationProp,
+} from "../types/navigation";
 
 function ShoppingListDetailsScreen({ route }: ScreenProps<"Details">) {
   const navigation = useNavigation<StackNavigationProp<"ShoppingList">>();
@@ -87,9 +90,7 @@ function ShoppingListDetailsScreen({ route }: ScreenProps<"Details">) {
     >
       <View style={styles.content}>
         <Text style={styles.title}>List overview</Text>
-        <Text style={styles.subtitle}>
-          Quick stats for "{list.name}".
-        </Text>
+        <Text style={styles.subtitle}>Quick stats for "{list.name}".</Text>
 
         <View style={styles.card}>
           <View style={styles.row}>

@@ -11,12 +11,13 @@ type RootStackParamList = {
   CreateList: undefined;
 };
 
-type StackNavigationProp<T extends keyof RootStackParamList = keyof RootStackParamList> = NativeStackNavigationProp<RootStackParamList, T>;
+type StackNavigationProp<
+  T extends keyof RootStackParamList = keyof RootStackParamList,
+> = NativeStackNavigationProp<RootStackParamList, T>;
 
-type ScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<RootStackParamList, T>;
-
-export {
+type ScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<
   RootStackParamList,
-  StackNavigationProp,
-  ScreenProps,
-};
+  T
+>;
+
+export { type RootStackParamList, type StackNavigationProp, type ScreenProps };

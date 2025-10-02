@@ -13,7 +13,7 @@ import {
 import { useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useShoppingList } from "../state/shopping_list_context";
-import { StackNavigationProp } from "../types/navigation";
+import { type StackNavigationProp } from "../types/navigation";
 
 function CreateListScreen() {
   const navigation = useNavigation<StackNavigationProp<"CreateList">>();

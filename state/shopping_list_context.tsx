@@ -9,20 +9,7 @@ import {
   useReducer,
   useState,
 } from "react";
-
-export type ShoppingListItem = {
-  id: string;
-  name: string;
-  quantity?: string;
-  note?: string;
-  purchased: boolean;
-};
-
-export type ShoppingList = {
-  id: string;
-  name: string;
-  items: ShoppingListItem[];
-};
+import { type ShoppingList } from "../types/shopping_list";
 
 type ShoppingListState = {
   lists: ShoppingList[];
@@ -34,12 +21,12 @@ type ShoppingListAction =
   | { type: "REMOVE_LIST"; payload: { listId: string } }
   | { type: "RENAME_LIST"; payload: { listId: string; name: string } }
   | {
-    type: "ADD_ITEM";
-    payload: {
-      listId: string;
-      item: { name: string; quantity?: string; note?: string };
-    };
-  }
+      type: "ADD_ITEM";
+      payload: {
+        listId: string;
+        item: { name: string; quantity?: string; note?: string };
+      };
+    }
   | { type: "TOGGLE_ITEM"; payload: { listId: string; itemId: string } }
   | { type: "REMOVE_ITEM"; payload: { listId: string; itemId: string } }
   | { type: "CLEAR_PURCHASED"; payload: { listId: string } };
@@ -64,7 +51,6 @@ function shoppingListReducer(
   state: ShoppingListState,
   action: ShoppingListAction,
 ): ShoppingListState {
-
   switch (action.type) {
     case "HYDRATE": {
       return { lists: action.payload.lists };
@@ -91,18 +77,18 @@ function shoppingListReducer(
         lists: state.lists.map((list) =>
           list.id === listId
             ? {
-              ...list,
-              items: [
-                {
-                  id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-                  name: item.name.trim(),
-                  quantity: item.quantity?.trim() || undefined,
-                  note: item.note?.trim() || undefined,
-                  purchased: false,
-                },
-                ...list.items,
-              ],
-            }
+                ...list,
+                items: [
+                  {
+                    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                    name: item.name.trim(),
+                    quantity: item.quantity?.trim() || undefined,
+                    note: item.note?.trim() || undefined,
+                    purchased: false,
+                  },
+                  ...list.items,
+                ],
+              }
             : list,
         ),
       };
@@ -113,13 +99,13 @@ function shoppingListReducer(
         lists: state.lists.map((list) =>
           list.id === listId
             ? {
-              ...list,
-              items: list.items.map((item) =>
-                item.id === itemId
-                  ? { ...item, purchased: !item.purchased }
-                  : item,
-              ),
-            }
+                ...list,
+                items: list.items.map((item) =>
+                  item.id === itemId
+                    ? { ...item, purchased: !item.purchased }
+                    : item,
+                ),
+              }
             : list,
         ),
       };
@@ -130,9 +116,9 @@ function shoppingListReducer(
         lists: state.lists.map((list) =>
           list.id === listId
             ? {
-              ...list,
-              items: list.items.filter((item) => item.id !== itemId),
-            }
+                ...list,
+                items: list.items.filter((item) => item.id !== itemId),
+              }
             : list,
         ),
       };
@@ -143,9 +129,9 @@ function shoppingListReducer(
         lists: state.lists.map((list) =>
           list.id === listId
             ? {
-              ...list,
-              items: list.items.filter((item) => !item.purchased),
-            }
+                ...list,
+                items: list.items.filter((item) => !item.purchased),
+              }
             : list,
         ),
       };

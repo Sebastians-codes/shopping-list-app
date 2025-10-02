@@ -10,8 +10,8 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useShoppingList } from "../state/shopping_list_context";
 import {
-  ScreenProps,
-  StackNavigationProp,
+  type ScreenProps,
+  type StackNavigationProp,
 } from "../types/navigation";
 
 function ShoppingListScreen({ route }: ScreenProps<"ShoppingList">) {

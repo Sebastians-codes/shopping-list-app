@@ -1,6 +1,6 @@
 import Feather from "@expo/vector-icons/Feather";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { RootStackParamList, ScreenProps } from "../types/navigation";
+import { type RootStackParamList, type ScreenProps } from "../types/navigation";
 import { ShoppingListScreen } from "../screens/shopping_list_screen";
 import { ShoppingListDetailsScreen } from "../screens/shopping_list_details_screen";
 
