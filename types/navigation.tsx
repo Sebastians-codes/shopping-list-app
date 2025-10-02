@@ -5,6 +5,9 @@ import {
 
 type RootStackParamList = {
   Home: undefined;
+  ShoppingList: { listId: string };
+  Details: { listId: string };
+  CreateList: undefined;
 };
 
 type StackNavigationProp<T extends keyof RootStackParamList = keyof RootStackParamList> = NativeStackNavigationProp<RootStackParamList, T>;

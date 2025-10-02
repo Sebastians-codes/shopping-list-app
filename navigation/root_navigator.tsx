@@ -2,6 +2,8 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../types/navigation";
 import { HomeScreen } from "../screens/home_screen";
+import { CreateListScreen } from "../screens/create_list_screen";
+import { ShoppingListTabs } from "./shopping_list_tabs";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -13,6 +15,16 @@ function RootNavigator() {
           name="Home"
           component={HomeScreen}
           options={{ headerBackVisible: false, title: "Shopping Lists" }}
+        />
+        <Stack.Screen
+          name="ShoppingList"
+          component={ShoppingListTabs}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="CreateList"
+          component={CreateListScreen}
+          options={{ presentation: "modal", title: "New List" }}
         />
       </Stack.Navigator>
     </NavigationContainer>
