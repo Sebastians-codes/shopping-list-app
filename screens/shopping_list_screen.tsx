@@ -1,3 +1,4 @@
+import Feather from "@expo/vector-icons/Feather";
 import { useNavigation } from "@react-navigation/native";
 import {
   Alert,
@@ -13,6 +14,9 @@ import {
   type ScreenProps,
   type StackNavigationProp,
 } from "../types/navigation";
+
+const SQUARE_ICON = <Feather name="square" size={24} color="black" />;
+const CHECKED_ICON = <Feather name="check-square" size={24} color="black" />;
 
 function ShoppingListScreen({ route }: ScreenProps<"ShoppingList">) {
   const navigation = useNavigation<StackNavigationProp<"ShoppingList">>();
@@ -103,7 +107,7 @@ function ShoppingListScreen({ route }: ScreenProps<"ShoppingList">) {
               ) : null}
             </View>
             <Text style={styles.itemStatus}>
-              {item.purchased ? "[x]" : "[ ]"}
+              {item.purchased ? CHECKED_ICON : SQUARE_ICON}
             </Text>
           </TouchableOpacity>
         )}

@@ -15,7 +15,7 @@ function RootNavigator() {
         <Stack.Screen
           name="Home"
           component={HomeScreen}
-          options={{ headerBackVisible: false, title: "Shopping Lists" }}
+          options={{ headerShown: false, title: "Shopping Lists" }}
         />
         <Stack.Screen
           name="ShoppingList"
@@ -30,7 +30,11 @@ function RootNavigator() {
         <Stack.Screen
           name="CreateList"
           component={CreateListScreen}
-          options={{ presentation: "modal", title: "New List" }}
+          options={{
+            headerShown: false,
+            presentation: "modal",
+            title: "New List",
+          }}
         />
       </Stack.Navigator>
     </NavigationContainer>
