@@ -1,12 +1,13 @@
 import { useNavigation } from "@react-navigation/native";
 import { useMemo } from "react";
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Alert, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useShoppingList } from "../state/shopping_list_context";
 import {
   type ScreenProps,
   type StackNavigationProp,
 } from "../types/navigation";
+import { HapticButton } from "../components/haptic_button";
 
 function ShoppingListDetailsScreen({ route }: ScreenProps<"Details">) {
   const navigation = useNavigation<StackNavigationProp<"ShoppingList">>();
@@ -70,13 +71,13 @@ function ShoppingListDetailsScreen({ route }: ScreenProps<"Details">) {
         <Text style={styles.missingSubtitle}>
           The list you were viewing was removed. Go back to choose another list.
         </Text>
-        <TouchableOpacity
+        <HapticButton
           accessibilityRole="button"
           style={styles.clearButton}
           onPress={() => navigation.navigate("Home")}
         >
           <Text style={styles.clearButtonText}>Back to lists</Text>
-        </TouchableOpacity>
+        </HapticButton>
       </View>
     );
   }
@@ -107,7 +108,7 @@ function ShoppingListDetailsScreen({ route }: ScreenProps<"Details">) {
           </View>
         </View>
 
-        <TouchableOpacity
+        <HapticButton
           accessibilityRole="button"
           style={[
             styles.clearButton,
@@ -124,7 +125,7 @@ function ShoppingListDetailsScreen({ route }: ScreenProps<"Details">) {
           >
             Clear Purchased Items
           </Text>
-        </TouchableOpacity>
+        </HapticButton>
       </View>
     </View>
   );

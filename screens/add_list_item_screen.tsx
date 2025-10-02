@@ -7,7 +7,6 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useState } from "react";
@@ -17,6 +16,7 @@ import {
   type ScreenProps,
   type StackNavigationProp,
 } from "../types/navigation";
+import { HapticButton } from "../components/haptic_button";
 
 function AddListItemScreen({ route }: ScreenProps<"AddListItem">) {
   const navigation = useNavigation<StackNavigationProp<"AddListItem">>();
@@ -88,14 +88,14 @@ function AddListItemScreen({ route }: ScreenProps<"AddListItem">) {
             />
           </View>
 
-          <TouchableOpacity
+          <HapticButton
             accessibilityRole="button"
             style={[styles.button, !name.trim() && styles.buttonDisabled]}
             onPress={handleSubmit}
             disabled={!name.trim()}
           >
             <Text style={styles.buttonText}>Save Item</Text>
-          </TouchableOpacity>
+          </HapticButton>
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

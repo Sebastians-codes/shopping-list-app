@@ -7,13 +7,13 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useShoppingList } from "../state/shopping_list_context";
 import { type StackNavigationProp } from "../types/navigation";
+import { HapticButton } from "../components/haptic_button";
 
 function CreateListScreen() {
   const navigation = useNavigation<StackNavigationProp<"CreateList">>();
@@ -61,14 +61,14 @@ function CreateListScreen() {
             />
           </View>
 
-          <TouchableOpacity
+          <HapticButton
             accessibilityRole="button"
             style={[styles.button, !name.trim() && styles.buttonDisabled]}
             onPress={handleSubmit}
             disabled={!name.trim()}
           >
             <Text style={styles.buttonText}>Create list</Text>
-          </TouchableOpacity>
+          </HapticButton>
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

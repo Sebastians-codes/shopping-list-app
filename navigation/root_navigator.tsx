@@ -25,7 +25,11 @@ function RootNavigator() {
         <Stack.Screen
           name="AddListItem"
           component={AddListItemScreen}
-          options={{ presentation: "modal", title: "Add Item" }}
+          options={{
+            headerShown: false,
+            presentation: "modal",
+            title: "Add Item",
+          }}
         />
         <Stack.Screen
           name="CreateList"

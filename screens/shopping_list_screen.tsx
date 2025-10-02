@@ -1,22 +1,18 @@
 import Feather from "@expo/vector-icons/Feather";
 import { useNavigation } from "@react-navigation/native";
-import {
-  Alert,
-  FlatList,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useShoppingList } from "../state/shopping_list_context";
+import { HapticButton } from "../components/haptic_button";
 import {
   type ScreenProps,
   type StackNavigationProp,
 } from "../types/navigation";
 
 const SQUARE_ICON = <Feather name="square" size={24} color="black" />;
-const CHECKED_ICON = <Feather name="check-square" size={24} color="black" />;
+const CHECKED_SQUARE_ICON = (
+  <Feather name="check-square" size={24} color="black" />
+);
 
 function ShoppingListScreen({ route }: ScreenProps<"ShoppingList">) {
   const navigation = useNavigation<StackNavigationProp<"ShoppingList">>();
@@ -56,13 +52,13 @@ function ShoppingListScreen({ route }: ScreenProps<"ShoppingList">) {
         <Text style={styles.missingSubtitle}>
           The selected list was removed. Go back and pick another list.
         </Text>
-        <TouchableOpacity
+        <HapticButton
           accessibilityRole="button"
           style={styles.addButton}
           onPress={() => navigation.navigate("Home")}
         >
           <Text style={styles.addButtonText}>Back to lists</Text>
-        </TouchableOpacity>
+        </HapticButton>
       </View>
     );
   }
@@ -85,7 +81,7 @@ function ShoppingListScreen({ route }: ScreenProps<"ShoppingList">) {
         data={list.items}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <TouchableOpacity
+          <HapticButton
             style={[styles.item, item.purchased && styles.itemPurchased]}
             onPress={() => toggleItem(listId, item.id)}
             onLongPress={() => handleRemove(item.id)}
@@ -107,9 +103,9 @@ function ShoppingListScreen({ route }: ScreenProps<"ShoppingList">) {
               ) : null}
             </View>
             <Text style={styles.itemStatus}>
-              {item.purchased ? CHECKED_ICON : SQUARE_ICON}
+              {item.purchased ? CHECKED_SQUARE_ICON : SQUARE_ICON}
             </Text>
-          </TouchableOpacity>
+          </HapticButton>
         )}
         ListEmptyComponent={() => (
           <View style={styles.emptyState}>
@@ -124,13 +120,13 @@ function ShoppingListScreen({ route }: ScreenProps<"ShoppingList">) {
         }
       />
 
-      <TouchableOpacity
+      <HapticButton
         accessibilityRole="button"
         style={styles.addButton}
         onPress={() => navigation.navigate("AddListItem", { listId })}
       >
         <Text style={styles.addButtonText}>Add Item</Text>
-      </TouchableOpacity>
+      </HapticButton>
     </View>
   );
 }

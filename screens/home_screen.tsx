@@ -1,13 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
-import {
-  Alert,
-  FlatList,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { HapticButton } from "../components/haptic_button";
 import { useShoppingList } from "../state/shopping_list_context";
 import { type StackNavigationProp } from "../types/navigation";
 
@@ -60,7 +54,7 @@ function HomeScreen() {
           ).length;
 
           return (
-            <TouchableOpacity
+            <HapticButton
               style={styles.listCard}
               onPress={() => handleOpenList(item.id)}
               onLongPress={() => handleRemove(item.id, item.name)}
@@ -74,7 +68,7 @@ function HomeScreen() {
                   ? "No items yet"
                   : `${remainingItems} of ${totalItems} remaining`}
               </Text>
-            </TouchableOpacity>
+            </HapticButton>
           );
         }}
         ListEmptyComponent={() => (
@@ -90,13 +84,13 @@ function HomeScreen() {
         }
       />
 
-      <TouchableOpacity
+      <HapticButton
         accessibilityRole="button"
         style={styles.addButton}
         onPress={() => navigation.navigate("CreateList")}
       >
         <Text style={styles.addButtonText}>Create new list</Text>
-      </TouchableOpacity>
+      </HapticButton>
     </View>
   );
 }
