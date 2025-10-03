@@ -44,7 +44,6 @@ matters these past weeks.
 
 ### React Native components used
 
-- Platform
 - Alert
 - KeyboardAvoidingView
 - Platform
